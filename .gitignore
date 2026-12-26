@@ -15,3 +15,9 @@ local.properties
 web/config.local.js
 *.log
 
+
+# Generated distribution files, retained locally
+/deliverables/*.apk
+/deliverables/*.zip
+/deliverables/GitHub-files.txt
+/deliverables/SHA256SUMS.txt

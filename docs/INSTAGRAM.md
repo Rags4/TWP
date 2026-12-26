@@ -43,3 +43,11 @@ Activate the workflow only when ready. It triggers at 09:00 Asia/Kolkata. Never 
 ## Recovery
 
 .local/daily/YYYY-MM-DD.json records the SKU, stages, UTC timestamps, caption, public asset URL, container and final media ID as available. Keep this directory persistent on one host. Concurrent attempts share an exclusive date file. Before final publication the worker retries network failures, 429 and 5xx up to twice, with 120-second request limits. A failed or interrupted job reserves that day. Check the recorded stage and provider history. Never automatically replay a publishing or verify-with-instagram result. Resolve the provider issue and allow the next day to run. No guarantees across separate hosts or deleted journals.
+
+## Vercel production alternative
+
+Use only one scheduler. Stop local and n8n jobs before enabling cloud publishing because their date locks are separate. The GET /api/instagram function runs on the production schedule 0 4 * * * (04:00 UTC, 09:30 IST nominal, timing can vary). Allow 300 seconds with Fluid compute. A request budget of 265 seconds leaves time for bookkeeping. Slow providers may exhaust it before publication.
+
+In Vercel Production only, supply a strong random CRON_SECRET (at least 16 characters), the provider variables from instagram.env.example and the existing FIREBASE_SERVICE_ACCOUNT. Never put these in public client settings. Without CRON_SECRET requests get 401. With the secret and ALLOW_PUBLISH unset the authenticated job returns disabled. Enable ALLOW_PUBLISH=yes only with explicit public posting approval and redeploy. For a direct Git build also supply PUBLIC_FIREBASE as the public Web SDK JSON. The isolated CLI build already bundles this public config.
+
+The private Firestore document instagramRuns/YYYY-MM-DD records the India date, product, latest stage and available results. Atomic creation prevents duplicate triggers. Check Vercel logs and this document for failures. Inspect Instagram before any intervention on a reserved day, especially publishing or verify-with-instagram. Hard timeouts may leave the last stage unchanged. No automatic replay or backfill.
