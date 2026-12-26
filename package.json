@@ -1,0 +1,30 @@
+{
+  "name": "tidewell",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "emulator:web": "node scripts/build.js --emulator && node scripts/emulator.js",
+    "test": "node --test tests/*.test.js",
+    "build": "node scripts/build.js",
+    "build:firebase": "node scripts/firebase-build.js",
+    "android:init": "npm run build && cap add android && node scripts/permissions.js",
+    "android:sync": "npm run build && cap sync android",
+    "daily": "node scripts/daily.js",
+    "test:rules": "node --test tests/rules.emulator.js",
+    "test:browser": "node tests/browser.js"
+  },
+  "dependencies": {
+    "@ionic/core": "^8.4.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/push-notifications": "^6.0.0",
+    "firebase": "^11.0.0",
+    "firebase-admin": "^13.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0",
+    "esbuild": "^0.25.0",
+    "@firebase/rules-unit-testing": "^4.0.0"
+  }
+}

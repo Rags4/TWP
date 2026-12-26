@@ -1,0 +1,56 @@
+{
+  "name": "Tidewell Instagram daily preview",
+  "active": false,
+  "settings": {
+    "timezone": "Asia/Kolkata",
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "daily",
+      "name": "Daily at 09 IST",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 0 9 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "worker",
+      "name": "Tidewell worker",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "command": "cd /d D:\\Project\\Califnco_WP && node scripts/daily.js"
+      }
+    }
+  ],
+  "connections": {
+    "Daily at 09 IST": {
+      "main": [
+        [
+          {
+            "node": "Tidewell worker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+   function admin() { return request.auth != null && request.auth.token.get('admin', false) == true; }
+   match /appConfig/backend {
+     allow get: if request.auth != null;
+   }
+   match /profiles/{id} {
+     allow get: if request.auth != null && (request.auth.uid == id || admin());
+     allow list: if admin();
+   }
+   match /{collection}/{id} {
+     allow read: if collection in ['orders','services'] && request.auth != null
+       && (admin() || resource.data.uid == request.auth.uid);
+   }
+   // Only the trusted API writes. Private payment drafts and push tokens are unreadable.
+ }
+}

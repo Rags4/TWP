@@ -1,0 +1,15 @@
+android/
+.local/
+node_modules/
+dist/
+deliverables/
+docs/
+tests/
+.env*
+*.pem
+*.keystore
+*.jks
+**/google-services.json
+**/*service-account*.json
+**/*firebase-adminsdk*.json
+*.log
